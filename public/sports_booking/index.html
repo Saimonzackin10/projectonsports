@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sports Ground Booking - Kathmandu</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <h2 class="logo">SportsBooking</h2>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sports.php">Sports</a>
+        <a href="booking.html">Book Now</a>
+
+        <a id="authBtn" href="login.html" class="auth-btn">Login</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="fade-in">Book Your Sports Ground in Kathmandu</h1>
+        <p class="fade-in delay-1">
+          Fast, simple, and convenient online booking for futsal, football,
+          cricket, and more.
+        </p>
+        <a href="sports.php" class="hero-btn fade-in delay-2"
+          >Explore Sports</a
+        >
+      </div>
+    </section>
+
+    <script>
+      let savedEmail = localStorage.getItem("email");
+      let authBtn = document.getElementById("authBtn");
+
+      if (savedEmail) {
+        authBtn.textContent = "Logout";
+        authBtn.href = "#";
+
+        authBtn.onclick = function () {
+          localStorage.clear();
+          alert("Logged out successfully!");
+          window.location.href = "login.html";
+        };
+      } else {
+        authBtn.textContent = "Login";
+        authBtn.href = "login.html";
+      }
+    </script>
+  </body>
+</html>

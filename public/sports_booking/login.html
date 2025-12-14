@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .form-container {
+        max-width: 420px;
+        margin: 100px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+      .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .form-container input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+      }
+      button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        background: #ffd54f;
+        color: black;
+        font-size: 18px;
+        border-radius: 10px;
+      }
+      button:hover {
+        background: #ffca28;
+      }
+      .register-link {
+        text-align: center;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-container">
+      <h2>Login</h2>
+
+      <input type="email" id="loginEmail" placeholder="Email" required />
+      <input type="password" id="loginPass" placeholder="Password" required />
+
+      <button onclick="loginUser()">Login</button>
+
+      <p class="register-link">
+        Don't have an account? <a href="register.html">Register</a>
+      </p>
+    </div>
+
+    <script>
+      function loginUser() {
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPass").value;
+
+        fetch("../login.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              // Save flags in frontend
+              localStorage.setItem("userLoggedIn", "true");
+              localStorage.setItem("userRole", data.role);
+
+              // Redirect based on role
+              if (data.role === "admin") {
+                window.location.href = "../admin_dashboard.php";
+              } else {
+                window.location.href = "dashboard.php";
+              }
+            } else {
+              alert(data.message); // Show message from PHP
+            }
+          })
+          .catch(() => alert("Error connecting to server"));
+      }
+    </script>
+  </body>
+</html>
